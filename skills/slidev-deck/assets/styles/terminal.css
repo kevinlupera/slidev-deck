@@ -1,0 +1,59 @@
+/* Preset: Terminal — dark dev look, mono type, green prompt accent. Set `colorSchema: dark` in headmatter. */
+:root,
+html.dark {
+  --bg: #0a0e0a;
+  --panel: #111811;
+  --line: #1f2d1f;
+  --fg: #d7f5d7;
+  --muted: #8fb08f;
+  --accent: #39d353;
+  --accent-dim: rgba(57, 211, 83, 0.12);
+  --ok: #39d353;
+  --danger: #ff6b6b;
+  --on-accent: #0a0e0a;
+  --font-display: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-body: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+.slidev-layout {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+.slidev-layout h1,
+.slidev-layout h2 {
+  font-family: var(--font-display);
+  color: var(--fg);
+  font-weight: 700;
+}
+.slidev-layout h1::before {
+  content: "$ ";
+  color: var(--accent);
+}
+.slidev-layout h1 { font-size: 2.2rem; }
+.slidev-layout p,
+.slidev-layout li { color: var(--muted); }
+.slidev-layout li::marker { content: "> "; color: var(--accent); }
+.slidev-layout strong { color: var(--accent); font-weight: 700; }
+.slidev-layout a { color: var(--accent); }
+.slidev-layout blockquote {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 0.75rem 1rem;
+}
+.slidev-layout.cover h1 { font-size: 3rem; }
+/* Default theme dims cover text; restore contrast. */
+.slidev-layout.cover p { opacity: 1; }
+.slidev-layout.cover h1::after {
+  content: "_";
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.cover h1::after { animation: none; }
+}

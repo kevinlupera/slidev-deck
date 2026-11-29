@@ -1,0 +1,39 @@
+/* Preset: Custom — derived from user references. Replace every TODO with a value taken from the references.
+   Keep all token names: components depend on them. Check text/background contrast >= 4.5:1. */
+:root {
+  --bg: TODO;          /* main background */
+  --panel: TODO;       /* cards, quiz options */
+  --line: TODO;        /* borders */
+  --fg: TODO;          /* headings, strong text */
+  --muted: TODO;       /* body text */
+  --accent: TODO;      /* brand primary */
+  --accent-dim: TODO;  /* accent at ~10% alpha */
+  --ok: TODO;          /* correct answer */
+  --danger: TODO;      /* errors */
+  --on-accent: TODO;   /* text on accent */
+  --font-display: TODO;
+  --font-body: TODO;
+  --font-mono: ui-monospace, Menlo, monospace;
+}
+/* Optional dark variant; delete if the brand is single-scheme and set `colorSchema` in headmatter. */
+html.dark {
+}
+
+.slidev-layout {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+.slidev-layout h1,
+.slidev-layout h2 { font-family: var(--font-display); color: var(--fg); }
+.slidev-layout p,
+.slidev-layout li { color: var(--muted); }
+.slidev-layout strong { color: var(--fg); }
+/* Default theme dims cover text; restore contrast. */
+.slidev-layout.cover p { opacity: 1; }
+.slidev-layout a { color: var(--accent); }
+.slidev-layout blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  padding: 0.75rem 1rem;
+}

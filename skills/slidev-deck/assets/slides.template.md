@@ -1,0 +1,134 @@
+---
+# Replace every {{placeholder}}. Delete slide types the brief does not need.
+theme: default
+title: "{{Talk title}}"
+info: "{{One-line description}}"
+author: "{{Speaker name}}"
+colorSchema: auto # Terminal preset: dark
+fonts:
+  sans: "{{Body font or Inter}}"
+  mono: JetBrains Mono
+htmlAttrs:
+  lang: "{{es|en}}"
+seoMeta:
+  ogTitle: "{{Talk title}}"
+  ogDescription: "{{One-line description}}"
+  ogImage: "{{https://user.github.io/repo/og.png}}"
+  twitterCard: summary_large_image
+transition: slide-left
+layout: cover
+block: Opening
+minute: 0–1
+---
+
+# {{Talk title}}
+
+{{Promise: what the audience takes away}}
+
+<!--
+Introduce yourself in 30 seconds. Promise: by the end you can explain {{topic}} with one analogy.
+-->
+
+---
+block: Opening
+minute: 1–2
+---
+
+# {{Who am I}}
+
+<SpeakerCard name="{{Speaker name}}" role="{{Role}}" :facts="['{{Fact 1}}', '{{Fact 2}}']" contact="{{@handle}}" />
+
+<!--
+Why this topic matters to you, in one sentence. Bridge: "and this talk happens in the chat".
+-->
+
+---
+block: Opening
+minute: 2–4
+---
+
+# {{This talk happens in the chat}}
+
+<v-clicks>
+
+- {{Every ~8 minutes I ask you something}}
+- {{Answer with one word, letter, or emoji}}
+- {{Leave questions in the chat: we read them at the end}}
+
+</v-clicks>
+
+> 💬 {{Icebreaker question}}
+
+<!--
+Read 3–4 answers aloud with the name. Confirms the chat works.
+-->
+
+---
+layout: section
+block: "{{Core block}}"
+minute: 12
+---
+
+# {{Core block title}}
+
+---
+block: "{{Core block}}"
+minute: 12–14
+---
+
+# {{Concept}}
+
+- {{Point 1}}
+- {{Point 2}}
+
+> 🍳 **{{Analogy label}}:** {{Concept mapped to the analogy thread}}
+
+<!--
+Say: {{key sentence}}.
+Source: {{url}} (verified {{date}}).
+Bridge: {{sentence that opens the next slide}}.
+-->
+
+---
+clicks: 1
+block: "{{Core block}}"
+minute: 14–16
+---
+
+# {{Quiz question}}
+
+<Quiz :options="['{{Option A}}', '{{Option B}}', '{{Option C}}']" :answer="1" why="{{One-line why}}" :reveal="$clicks > 0" />
+
+<!--
+Wait for 5–10 answers in the chat, then click to reveal.
+Expected: {{answer}}. Bridge: {{sentence}}.
+-->
+
+---
+block: Recap
+minute: 50–55
+---
+
+# {{Recap}}
+
+<v-clicks>
+
+1. {{Takeaway 1}}
+2. {{Takeaway 2}}
+3. {{Takeaway 3}}
+
+</v-clicks>
+
+---
+layout: end
+block: Q&A
+minute: 55–60
+---
+
+# {{Questions}}
+
+{{Contact link or QR}}
+
+<!--
+Read the accumulated chat questions. Close with the contact link.
+-->

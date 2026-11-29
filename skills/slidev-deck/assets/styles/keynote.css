@@ -1,0 +1,66 @@
+/* Preset: Keynote — bold display type, gradient covers, high contrast. Fonts: `fonts: { sans: Inter }` in headmatter. */
+:root {
+  --bg: #ffffff;
+  --panel: #f4f4f7;
+  --line: #e4e4ea;
+  --fg: #0b0b12;
+  --muted: #4a4a5a;
+  --accent: #ff3d6e;
+  --accent-2: #7b2ff7;
+  --accent-dim: rgba(255, 61, 110, 0.1);
+  --ok: #0f9d58;
+  --danger: #d93025;
+  --on-accent: #ffffff;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+}
+html.dark {
+  --bg: #0b0b12;
+  --panel: #16161f;
+  --line: #2a2a38;
+  --fg: #ffffff;
+  --muted: #b4b4c4;
+  --accent-dim: rgba(255, 61, 110, 0.16);
+}
+
+.slidev-layout {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+.slidev-layout h1,
+.slidev-layout h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--fg);
+}
+.slidev-layout h1 { font-size: 3rem; }
+.slidev-layout p,
+.slidev-layout li { color: var(--muted); font-size: 1.25rem; }
+.slidev-layout strong { color: var(--accent); }
+.slidev-layout a { color: var(--accent); }
+.slidev-layout blockquote {
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fg);
+  padding-left: 1rem;
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+
+/* Covers and section slides go full gradient. */
+.slidev-layout.cover,
+.slidev-layout.section,
+.slidev-layout.end {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: var(--on-accent);
+}
+.slidev-layout.cover h1,
+.slidev-layout.section h1,
+.slidev-layout.end h1 { color: var(--on-accent); font-size: 4.2rem; }
+.slidev-layout.cover p,
+.slidev-layout.section p,
+.slidev-layout.end p { color: rgba(255, 255, 255, 0.92); opacity: 1; }
