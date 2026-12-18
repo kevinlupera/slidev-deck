@@ -31,10 +31,14 @@ const cdp = await page.context().newCDPSession(page)
 await page.goto(`${base}#/overview`) // the overview mounts every slide
 await page.waitForTimeout(2000)
 const total = await page.evaluate(() => document.querySelectorAll('.slidev-page').length)
-const slides = process.argv.slice(2).map(Number).filter(Boolean)
-const targets = slides.length ? slides : Array.from({ length: total }, (_, i) => i + 1)
+const fail = (msg) => { console.error(`shoot: ${msg}`); process.exit(2) }
+// An audit that checked nothing must not pass.
+if (!total) fail('no slides found on #/overview; build with routerMode: hash and run pnpm build first')
+const args = process.argv.slice(2)
+for (const a of args) if (!/^\d+$/.test(a) || +a < 1 || +a > total) fail(`"${a}" is not a slide number between 1 and ${total}`)
+const targets = args.length ? args.map(Number) : Array.from({ length: total }, (_, i) => i + 1)
 
-function audit(n) {
+function audit() {
   const rgb = c => (c.match(/[\d.]+/g) ?? []).map(Number)
   const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
     .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
@@ -71,10 +75,15 @@ function audit(n) {
     for (const l of layers.reverse()) bg = bg.map((c, i) => (i < 3 ? l[i] * l[3] + c * (1 - l[3]) : c))
     const size = parseFloat(cs.fontSize)
     const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700)
-    const r = ratio(fg, bg)
     const text = el.textContent.trim().slice(0, 40)
     if (size < 14) issues.push(`font ${size}px < 14px: "${text}"`)
-    if (r < (large ? 3 : 4.5)) issues.push(`contrast ${r.toFixed(2)}:1 < ${large ? 3 : 4.5}:1: "${text}"`)
+    // Fail closed: a paint the audit cannot read (url(), none, keywords) is reported, never assumed fine.
+    if (fg.length < 3 || bg.length < 3) issues.push(`contrast unknown (text paint "${svg ? cs.fill : cs.color}"): "${text}"`)
+    else {
+      const a = fg[3] ?? 1 // translucent text blends with its background
+      const r = ratio(fg.map((c, i) => (i < 3 ? c * a + bg[i] * (1 - a) : c)), bg)
+      if (r < (large ? 3 : 4.5)) issues.push(`contrast ${r.toFixed(2)}:1 < ${large ? 3 : 4.5}:1: "${text}"`)
+    }
 
     // Layout: the glyph box must stay on the slide and inside the nearest visible box around it
     // (an element with a border, a background, or overflow clipping).
@@ -84,11 +93,18 @@ function audit(n) {
     if (cs.textOverflow === 'ellipsis') g = box // truncated on purpose: only the visible part counts
     const out = (a, b) => a.left < b.left - 1 || a.right > b.right + 1 || a.top < b.top - 1 || a.bottom > b.bottom + 1
     if (out(g, slide)) issues.push(`outside the slide: "${text}"`)
+    if (svg) {
+      // SVG text inside a card: the card is the rect drawn first in the same <g>.
+      const card = el.closest('g:has(> rect)')?.querySelector(':scope > rect')
+      if (card && out(g, card.getBoundingClientRect())) issues.push(`overflows its box: "${text}"`)
+    }
     for (let a = el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
       const s = getComputedStyle(a)
-      const boxed = parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0
-        || (rgb(s.backgroundColor)[3] ?? 1) > 0 && rgb(s.backgroundColor).length >= 3 || /hidden|clip/.test(s.overflow)
-      if (!boxed || s.display === 'inline') continue
+      const bgPaint = rgb(s.backgroundColor)
+      const hasBorder = parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0
+      const hasBackground = bgPaint.length >= 3 && (bgPaint[3] ?? 1) > 0
+      const clips = /hidden|clip/.test(s.overflow)
+      if (!(hasBorder || hasBackground || clips) || s.display === 'inline') continue
       if (out(g, a.getBoundingClientRect()) && cs.textOverflow !== 'ellipsis') issues.push(`overflows its box: "${text}"`)
       break
     }
@@ -118,7 +134,7 @@ for (const n of targets) {
     await page.screenshot({ path: `shots/${nn}-${type}.png` })
   }
   await cdp.send('Emulation.setEmulatedVisionDeficiency', { type: 'none' })
-  report[n] = await page.evaluate(audit, n)
+  report[n] = await page.evaluate(audit)
   console.log(`${nn} ${report[n].length ? report[n].map(i => `\n   ${i}`).join('') : 'ok'}`)
 }
 await writeFile('shots/report.json', JSON.stringify(report, null, 2))
