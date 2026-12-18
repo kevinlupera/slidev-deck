@@ -103,5 +103,13 @@ Add rough.js (sketch strokes) or ELK.js (auto-layout) only when the style or a d
 ## Validation (evidence, not opinion)
 
 1. `pnpm check-diagrams <cdk.out>` → exit 0.
-2. `pnpm build && pnpm shoot [slides]` → `shots/NN.png` plus protanopia, deuteranopia, tritanopia, and achromatopsia variants, and `shots/report.json`. Exit 1 on text under 14px or failing contrast. Text inside images is not measured, which is one more reason to draw diagrams as code.
-3. Five-second test: someone who does not know the talk looks at `shots/NN.png` and states the claim. If they cannot, change the visual, not the title.
+2. `pnpm build && pnpm shoot [slides]` → `shots/NN.png` plus protanopia, deuteranopia, tritanopia, and achromatopsia variants, `shots/sheet.png` (contact sheet), and `shots/report.json`. Exit 1 on text under 14px, failing contrast (translucent tints are composited), text off the slide, text overflowing its bordered or filled box, or text on top of other text (the `global-top.vue` footer included). Text inside images is not measured, which is one more reason to draw diagrams as code.
+3. Read `shots/sheet.png`: it catches what the audit cannot (crowding, misaligned rows, unreadable screenshots).
+4. Five-second test: someone who does not know the talk looks at `shots/NN.png` and states the claim. If they cannot, change the visual, not the title.
+
+## Raising text to the 14px minimum on an existing deck
+
+- Never bump every `font-size` and stop: components laid out with fixed pixel coordinates overflow, wrap, and collide.
+- Bump, then run `pnpm shoot` and diff its layout issues against the base commit built in a `mktemp -d` copy; every new issue is a regression to fix.
+- Fix per component in this order: let grids shrink (`minmax(0, 1fr)`), widen the narrow column and move its connectors, shrink decorative art, wrap code on purpose (`white-space: pre` with an explicit `\n` from script, since Vue condenses template whitespace), truncate identifiers with `text-overflow: ellipsis`, give wrapping labels a two-line `min-height` so rows stay aligned, and only then shorten copy.
+- Raise muted text colors until they pass 4.5:1 on their panel (`#6b6b6b` on black fails at 3.94:1; `#8a8a8a` passes).

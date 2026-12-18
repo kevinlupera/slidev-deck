@@ -1,7 +1,8 @@
 // Screenshots slides from dist/ and audits them, so the result is judged by evidence, not by eye.
 // Usage: pnpm build && pnpm shoot [slide numbers...]   (default: every slide; needs routerMode: hash)
-// Writes shots/NN.png plus color-vision variants (protanopia, deuteranopia, tritanopia, achromatopsia)
-// and fails when text is under 14px or below WCAG contrast (4.5:1, or 3:1 for large text).
+// Writes shots/NN.png, shots/sheet.png (contact sheet) plus color-vision variants (protanopia, deuteranopia, tritanopia, achromatopsia)
+// and fails when text is under 14px, below WCAG contrast (4.5:1, or 3:1 for large text), off the slide,
+// clipped by an overflow-hidden container, or on top of other text.
 // ponytail: contrast reads the first painted layer under each text's center; gradients and images count as unknown.
 import { createServer } from 'node:http'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -31,9 +32,12 @@ function audit(n) {
   const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
     .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
-  const root = document.querySelector(`.slidev-page-${n}`) ?? document.body
+  // #slide-content holds the active page plus global layers (global-top.vue); hidden pages have no box.
+  const root = document.querySelector('#slide-content') ?? document.body
   const pageBg = rgb(getComputedStyle(document.querySelector('.slidev-layout') ?? document.body).backgroundColor)
   const issues = []
+  const glyphs = []
+  const slide = root.getBoundingClientRect()
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const seen = new Set()
   while (walker.nextNode()) {
@@ -45,21 +49,52 @@ function audit(n) {
     if (!box.width || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue
     const svg = el instanceof SVGElement
     const fg = rgb(svg ? cs.fill : cs.color)
-    let bg = null
-    // Topmost painted layer under the text center: an SVG shape fill or an HTML background.
+    // Painted layers under the text center (SVG shape fills, HTML backgrounds), top-down until an opaque one,
+    // then composited bottom-up so translucent tints (rgba(..., 0.1)) blend with what is below them.
+    const layers = []
     for (const under of document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)) {
       if (['text', 'tspan', 'svg', 'g'].includes(under.localName)) continue // the text's own HTML background counts
       const u = getComputedStyle(under)
       const paint = under instanceof SVGElement ? (u.fill === 'none' ? [] : rgb(u.fill)) : rgb(u.backgroundColor)
-      if (paint.length >= 3 && (paint[3] ?? 1) > 0) { bg = paint; break }
+      if (paint.length < 3 || (paint[3] ?? 1) === 0) continue
+      layers.push(paint)
+      if ((paint[3] ?? 1) >= 1) break
     }
-    bg ??= pageBg
+    let bg = layers.length && (layers.at(-1)[3] ?? 1) >= 1 ? layers.pop() : pageBg
+    for (const l of layers.reverse()) bg = bg.map((c, i) => (i < 3 ? l[i] * l[3] + c * (1 - l[3]) : c))
     const size = parseFloat(cs.fontSize)
     const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700)
     const r = ratio(fg, bg)
     const text = el.textContent.trim().slice(0, 40)
     if (size < 14) issues.push(`font ${size}px < 14px: "${text}"`)
     if (r < (large ? 3 : 4.5)) issues.push(`contrast ${r.toFixed(2)}:1 < ${large ? 3 : 4.5}:1: "${text}"`)
+
+    // Layout: the glyph box must stay on the slide and inside the nearest visible box around it
+    // (an element with a border, a background, or overflow clipping).
+    const range = document.createRange()
+    range.selectNodeContents(walker.currentNode)
+    let g = range.getBoundingClientRect()
+    if (cs.textOverflow === 'ellipsis') g = box // truncated on purpose: only the visible part counts
+    const out = (a, b) => a.left < b.left - 1 || a.right > b.right + 1 || a.top < b.top - 1 || a.bottom > b.bottom + 1
+    if (out(g, slide)) issues.push(`outside the slide: "${text}"`)
+    for (let a = el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
+      const s = getComputedStyle(a)
+      const boxed = parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0
+        || (rgb(s.backgroundColor)[3] ?? 1) > 0 && rgb(s.backgroundColor).length >= 3 || /hidden|clip/.test(s.overflow)
+      if (!boxed || s.display === 'inline') continue
+      if (out(g, a.getBoundingClientRect()) && cs.textOverflow !== 'ellipsis') issues.push(`overflows its box: "${text}"`)
+      break
+    }
+    glyphs.push({ el, g, text })
+  }
+  // Text on top of other text: glyph boxes of unrelated elements overlapping more than a quarter of the smaller one.
+  for (let i = 0; i < glyphs.length; i++) for (let j = i + 1; j < glyphs.length; j++) {
+    const [a, b] = [glyphs[i], glyphs[j]]
+    if (a.el.contains(b.el) || b.el.contains(a.el)) continue
+    const w = Math.min(a.g.right, b.g.right) - Math.max(a.g.left, b.g.left)
+    const h = Math.min(a.g.bottom, b.g.bottom) - Math.max(a.g.top, b.g.top)
+    if (w > 0 && h > 0 && w * h > 0.25 * Math.min(a.g.width * a.g.height, b.g.width * b.g.height))
+      issues.push(`text overlaps text: "${a.text}" × "${b.text}"`)
   }
   return issues
 }
@@ -80,6 +115,17 @@ for (const n of targets) {
   console.log(`${nn} ${report[n].length ? report[n].map(i => `\n   ${i}`).join('') : 'ok'}`)
 }
 await writeFile('shots/report.json', JSON.stringify(report, null, 2))
+
+// Contact sheet: every shot on one page, to catch what the audit cannot see (crowding, misalignment, text in images).
+const cells = []
+for (const n of targets) {
+  const nn = String(n).padStart(2, '0')
+  const b64 = (await readFile(`shots/${nn}.png`)).toString('base64')
+  cells.push(`<figure style="position:relative;margin:0"><img src="data:image/png;base64,${b64}" style="width:640px;display:block"><b style="position:absolute;left:6px;top:4px;color:#ff0;font:20px sans-serif">${nn}</b></figure>`)
+}
+const sheet = await browser.newPage({ viewport: { width: 1928, height: 400 } })
+await sheet.setContent(`<body style="margin:0;background:#333;display:grid;grid-template-columns:repeat(3,640px);gap:4px">${cells.join('')}</body>`)
+await sheet.screenshot({ path: 'shots/sheet.png', fullPage: true })
 await browser.close()
 server.close()
 process.exit(Object.values(report).some(r => r.length) ? 1 : 0)
