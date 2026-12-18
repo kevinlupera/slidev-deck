@@ -20,8 +20,8 @@ const base = `http://localhost:${server.address().port}/`
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 })
 const cdp = await page.context().newCDPSession(page)
-await page.goto(`${base}#/1`)
-await page.waitForTimeout(1500)
+await page.goto(`${base}#/overview`) // the overview mounts every slide
+await page.waitForTimeout(2000)
 const total = await page.evaluate(() => document.querySelectorAll('.slidev-page').length)
 const slides = process.argv.slice(2).map(Number).filter(Boolean)
 const targets = slides.length ? slides : Array.from({ length: total }, (_, i) => i + 1)
@@ -48,7 +48,7 @@ function audit(n) {
     let bg = null
     // Topmost painted layer under the text center: an SVG shape fill or an HTML background.
     for (const under of document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)) {
-      if (under === el || ['text', 'tspan', 'svg', 'g'].includes(under.localName)) continue
+      if (['text', 'tspan', 'svg', 'g'].includes(under.localName)) continue // the text's own HTML background counts
       const u = getComputedStyle(under)
       const paint = under instanceof SVGElement ? (u.fill === 'none' ? [] : rgb(u.fill)) : rgb(u.backgroundColor)
       if (paint.length >= 3 && (paint[3] ?? 1) > 0) { bg = paint; break }
