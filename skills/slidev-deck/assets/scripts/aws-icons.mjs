@@ -3,13 +3,13 @@
 // Package: https://aws.amazon.com/architecture/icons/ (quarterly release; download and unzip it yourself).
 // Icon stems: service "AWS-Lambda" -> Arch_AWS-Lambda_48.svg; group "AWS-Cloud_32_Dark" -> AWS-Cloud_32_Dark.svg.
 import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 
 const pkg = process.argv[2]
 if (!pkg) throw new Error('usage: pnpm aws-icons <unzipped-icon-package-dir>')
 
 const files = new Map()
-for (const f of await readdir(pkg, { recursive: true })) if (f.endsWith('.svg')) files.set(f.split('/').pop(), f)
+for (const f of await readdir(pkg, { recursive: true })) if (f.endsWith('.svg')) files.set(basename(f), f)
 
 const stems = new Set()
 for (const f of await readdir('diagrams')) {

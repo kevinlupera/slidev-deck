@@ -82,8 +82,8 @@ skills/slidev-deck/
 ├── SKILL.md                 # runtime instructions for the agent
 ├── assets/
 │   ├── styles/              # clean, terminal, keynote, custom template
-│   ├── components/          # Quiz.vue, SpeakerCard.vue, AwsDiagram.vue (diagrams as code)
-│   ├── scripts/             # aws-icons, check-diagrams (vs cdk.out), shoot (screenshots + audit)
+│   ├── components/          # Quiz.vue, SpeakerCard.vue, AwsDiagram.vue + aws-diagram-layout.mjs (diagrams as code)
+│   ├── scripts/             # aws-icons, check-diagrams (vs cdk.out), shoot (screenshots + audit), layout tests
 │   ├── slides.template.md
 │   ├── deploy.yml           # GitHub Pages workflow
 │   ├── pnpm-workspace.yaml  # skips the Chromium download in CI

@@ -59,7 +59,7 @@ Based on the FT Visual Vocabulary. Pick by what the claim compares:
 
 ## Diagrams as code
 
-Spec in `diagrams/<name>.diagram.json`, rendered by `<AwsDiagram name="<name>" />` (asset `components/AwsDiagram.vue`):
+Spec in `diagrams/<name>.diagram.json`, rendered by `<AwsDiagram name="<name>" />` (asset `components/AwsDiagram.vue`; its layout is the pure module `components/aws-diagram-layout.mjs`, pinned by `pnpm test`):
 
 ```json
 {
@@ -76,6 +76,7 @@ Spec in `diagrams/<name>.diagram.json`, rendered by `<AwsDiagram name="<name>" /
 - `tall` cards (icon above text) suit ≤ 5 ranks with sublabels; `wide` cards (icon left) suit long names like stack ids.
 - Nodes without edges go to a bottom row; `assoc`-only nodes sit under their partner.
 - `cfn` ties a node to a CloudFormation type so `pnpm check-diagrams` can verify it.
+- A word too long for its card widens every card (down to 40px gaps); if it still cannot fit, rendering fails with "shorten it or split the diagram" instead of overflowing.
 
 ## Icons
 
@@ -103,7 +104,7 @@ Add rough.js (sketch strokes) or ELK.js (auto-layout) only when the style or a d
 ## Validation (evidence, not opinion)
 
 1. `pnpm check-diagrams <cdk.out>` → exit 0.
-2. `pnpm build && pnpm shoot [slides]` → `shots/NN.png` plus protanopia, deuteranopia, tritanopia, and achromatopsia variants, `shots/sheet.png` (contact sheet), and `shots/report.json`. Exit 1 on text under 14px, failing contrast (translucent tints are composited), text off the slide, text overflowing its bordered or filled box, or text on top of other text (the `global-top.vue` footer included). Text inside images is not measured, which is one more reason to draw diagrams as code.
+2. `pnpm build && pnpm shoot [slides]` → `shots/NN.png` plus protanopia, deuteranopia, tritanopia, and achromatopsia variants, `shots/sheet.png` (contact sheet), and `shots/report.json`. Exit 1 on text under 14px, failing or unreadable contrast (translucent tints and translucent text are composited; an unparseable paint is reported, never assumed fine), text off the slide, text overflowing its bordered or filled box or its SVG card, or text on top of other text (the `global-top.vue` footer included). Exit 2 when it would audit nothing: no slides found (needs `routerMode: hash` and a fresh build) or an argument that is not a slide number. Text inside images is not measured, which is one more reason to draw diagrams as code.
 3. Read `shots/sheet.png`: it catches what the audit cannot (crowding, misaligned rows, unreadable screenshots).
 4. Five-second test: someone who does not know the talk looks at `shots/NN.png` and states the claim. If they cannot, change the visual, not the title.
 

@@ -52,10 +52,10 @@ Storyboard Gate: present the storyboard table from `references/visuals.md` (clai
 2. Collect missing brief in one question: topic, audience, duration, language, live interaction (chat/quiz) yes/no, speaker name/role, GitHub repo name (for `seoMeta` URLs), path to the CDK app or IaC behind the talk, if any.
 3. Read the raw sources (IaC, `cdk.out`, rule patterns, the speaker's script), then run the Storyboard Gate; STOP until approved.
 4. Scaffold: `pnpm create slidev <dir>` (Node >= 22.12); if unavailable, create `package.json` with `@slidev/cli`, `@slidev/theme-default`, `vue`, `"packageManager": "pnpm@<version>"`, and `playwright-chromium` as devDependency.
-5. Copy the chosen CSS to `<dir>/styles/index.css`, `assets/components/*.vue` to `<dir>/components/`, `assets/scripts/*.mjs` to `<dir>/scripts/` (add `aws-icons`, `check-diagrams`, `shoot` to `package.json` scripts), `assets/deploy.yml` to `.github/workflows/deploy.yml`, `assets/pnpm-workspace.yaml` and `assets/gitignore` (as `.gitignore`) to `<dir>/`.
+5. Copy the chosen CSS to `<dir>/styles/index.css`, `assets/components/*.vue` to `<dir>/components/`, `assets/scripts/*.mjs` to `<dir>/scripts/` (add `aws-icons`, `check-diagrams`, `shoot`, and `test: node --test scripts/*.test.mjs` to `package.json` scripts), `assets/deploy.yml` to `.github/workflows/deploy.yml`, `assets/pnpm-workspace.yaml` and `assets/gitignore` (as `.gitignore`) to `<dir>/`.
 6. Write `slides.md` from `assets/slides.template.md` and one `diagrams/<name>.diagram.json` per approved diagram; ask the user for the unzipped AWS icon package, then `pnpm aws-icons <dir>`. Add custom layouts and `global-top.vue` per `references/slidev-notes.md` when the style needs a frame or footer.
 7. Write `README.md`: run commands, file structure table, minute-by-minute script table, analogy table, controls.
-8. Run `pnpm check-diagrams <cdk.out>` (when IaC exists), `pnpm build`, and `pnpm shoot`; fix every failure. Offer `pnpm export` (`slidev export --wait 3000` so mount animations finish).
+8. Run `pnpm test`, `pnpm check-diagrams <cdk.out>` (when IaC exists), `pnpm build`, and `pnpm shoot`; fix every failure. Offer `pnpm export` (`slidev export --wait 3000` so mount animations finish).
 
 ## Output Contract
 
@@ -67,5 +67,5 @@ Return: chosen style, approved storyboard, deck path, slide count vs. planned mi
 - `references/slidev-notes.md` — Slidev syntax, layouts, GitHub Pages pitfalls.
 - `references/migration.md` — porting an existing `.pptx`/PDF deck.
 - `references/visuals.md` — style sampling, storyboard, visual vocabulary and grammar, diagrams as code, icons, validation.
-- `assets/components/AwsDiagram.vue`, `assets/scripts/` — diagram renderer, icon copier, IaC checker, screenshot audit.
+- `assets/components/AwsDiagram.vue` + `aws-diagram-layout.mjs`, `assets/scripts/` — diagram renderer and its tested layout, icon copier, IaC checker, screenshot audit.
 - `assets/slides.template.md` — starter deck with every slide type.
