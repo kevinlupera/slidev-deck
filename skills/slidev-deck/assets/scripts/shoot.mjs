@@ -5,18 +5,25 @@
 // clipped by an overflow-hidden container, or on top of other text.
 // ponytail: contrast reads the first painted layer under each text's center; gradients and images count as unknown.
 import { createServer } from 'node:http'
+import { once } from 'node:events'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { extname, join } from 'node:path'
+import { extname, resolve, sep } from 'node:path'
 import { chromium } from 'playwright-chromium'
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' }
+// Serves dist/ to this machine only; any path that resolves outside dist/ (e.g. %2e%2e/) is refused.
+const root = resolve('dist')
 const server = createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  const file = join('dist', path.endsWith('/') ? 'index.html' : path)
-  try { res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file)) }
-  catch { res.writeHead(404).end() }
-}).listen(0)
-const base = `http://localhost:${server.address().port}/`
+  try {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+    const file = resolve(root, `.${path.endsWith('/') ? '/index.html' : path}`)
+    if (!file.startsWith(root + sep)) throw new Error('outside dist')
+    const body = await readFile(file) // read before writing headers, so a missing file can still answer 404
+    res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(body)
+  } catch { res.writeHead(404).end() }
+}).listen(0, '127.0.0.1')
+await once(server, 'listening')
+const base = `http://127.0.0.1:${server.address().port}/`
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 })
