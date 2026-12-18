@@ -84,8 +84,10 @@ skills/slidev-deck/
 │   ├── styles/              # clean, terminal, keynote, custom template
 │   ├── components/          # Quiz.vue, SpeakerCard.vue
 │   ├── slides.template.md
-│   └── deploy.yml           # GitHub Pages workflow
-└── references/              # talk patterns, Slidev cheat sheet
+│   ├── deploy.yml           # GitHub Pages workflow
+│   ├── pnpm-workspace.yaml  # skips the Chromium download in CI
+│   └── gitignore            # copied as .gitignore
+└── references/              # talk patterns, Slidev cheat sheet, pptx migration
 ```
 
 All styles share the same CSS tokens (`--bg --fg --muted --accent --panel --line ...`) scoped under `.slidev-layout`, so the components work with any style.

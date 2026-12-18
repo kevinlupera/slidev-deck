@@ -10,10 +10,14 @@ fonts:
   mono: JetBrains Mono
 htmlAttrs:
   lang: "{{es|en}}"
+routerMode: hash
+favicon: favicon.svg
 seoMeta:
   ogTitle: "{{Talk title}}"
   ogDescription: "{{One-line description}}"
   ogImage: "{{https://user.github.io/repo/og.png}}"
+  ogUrl: "{{https://user.github.io/repo/}}"
+  twitterImage: "{{https://user.github.io/repo/og.png}}"
   twitterCard: summary_large_image
 transition: slide-left
 layout: cover

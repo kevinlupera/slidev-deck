@@ -32,6 +32,7 @@ Every slide gets a `<!-- -->` notes block with:
 1. What to say in 1–2 sentences.
 2. Expected chat answers, if the slide asks something.
 3. The bridge sentence to the next slide.
+4. When the slide names services, tools, or terms: one line each with what it is and what it is for.
 
 ## Facts
 
@@ -40,6 +41,7 @@ Every slide gets a `<!-- -->` notes block with:
 
 ## Delivery
 
-- Speaker card: name, role, 2–4 facts, contact; photo in `public/speaker.jpg`, initials fallback.
-- Deploy to GitHub Pages on push to `main`; set `seoMeta` with an `og.png` (1200×630) in `public/`.
+- Speaker card: name, role, 2–4 facts, contact; photo in `public/speaker.jpg` (referenced as `speaker.jpg`, never `/speaker.jpg`), initials fallback.
+- Deploy to GitHub Pages on push to `main` with `routerMode: hash`; set `seoMeta` with absolute URLs to an `og.png` (1200×630) in `public/`, plus `favicon.svg` and an `apple-touch-icon.png` linked from `index.html`.
+- Footer on every slide (speaker name + `NN / total`) lives in `global-top.vue`, not in each slide.
 - Warn the speaker: presenter mode (`/presenter`) keeps notes off the shared screen; never open notes on the shared tab.
