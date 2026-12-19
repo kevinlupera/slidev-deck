@@ -1,6 +1,7 @@
 # slidev-deck
 
-[![skills.sh](https://skills.sh/b/kevinlupera/slidev-deck)](https://skills.sh/kevinlupera/slidev-deck)
+<!-- Static badge: the install-count badge (https://skills.sh/b/kevinlupera/slidev-deck) returns "resource not found" until skills.sh indexes the repo page. -->
+[![skills.sh](https://img.shields.io/badge/skills.sh-slidev--deck-000000)](https://skills.sh/kevinlupera/slidev-deck/slidev-deck)
 
 An agent skill that builds interactive talk decks with [Slidev](https://sli.dev). It **asks for the visual style first**, then scaffolds the project, writes the slides with speaker notes and audience interaction, and checks that the deck builds.
 
