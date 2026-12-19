@@ -1,0 +1,3 @@
+# Chromium is only needed for local exports (pnpm export); skip its download in CI.
+allowBuilds:
+  playwright-chromium: false
