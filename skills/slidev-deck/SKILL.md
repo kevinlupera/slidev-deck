@@ -17,6 +17,7 @@ Load when the user asks to create, scaffold, restyle, or migrate (from `.pptx`/P
 - All presets share the token names in `assets/styles/clean.css`; components and layouts use only those tokens.
 - Scope custom CSS under `.slidev-layout`; every custom layout's root element carries the `slidev-layout` class.
 - Write slide content, notes, and README in the language the user chose for the talk.
+- `README.md` is the deck's only project doc: never create `AGENTS.md`, `CLAUDE.md`, AI/agent docs, or architecture docs or diagrams of the deck project itself.
 - Never invent stats or facts: cite the source and an "as of" date for every figure, or omit it.
 - Use logos, photos, icons, or brand assets only when the user provides them or names their source.
 - Reference `public/` assets with relative paths (`img/x.png`, never `/img/x.png`) so they load under the GitHub Pages base path.
