@@ -5,6 +5,8 @@ title: "{{Talk title}}"
 info: "{{One-line description}}"
 author: "{{Speaker name}}"
 colorSchema: auto # Terminal preset: dark
+duration: "{{20min}}" # from the brief; shown in presenter mode
+timer: countdown
 fonts:
   sans: "{{Body font or Inter}}"
   mono: JetBrains Mono
@@ -181,6 +183,24 @@ minute: 14–16
 <!--
 Wait for 5–10 answers in the chat, then click to reveal.
 Expected: {{answer}}. Bridge: {{sentence}}.
+-->
+
+---
+layout: kicker
+kicker: "{{Live}}"
+block: "{{Core block}}"
+minute: 16–18
+---
+
+# {{What the audience will see run}}
+
+```python {monaco-run} {autorun:false}
+{{print("short snippet from the user's code or the docs")}}
+```
+
+<!--
+Run it once before the talk (online) so the runtime is cached. Click the play button here.
+Delete this slide when the talk has no Python.
 -->
 
 ---

@@ -53,11 +53,12 @@ async function audit() {
   const seen = new Set()
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement
-    if (!walker.currentNode.textContent.trim() || seen.has(el)) continue
+    if (!walker.currentNode.textContent.replace(/[\s\u200b]/g, '') || seen.has(el)) continue // blank or zero-width spaces (KaTeX struts)
     seen.add(el)
     const box = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
     if (!box.width || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue
+    if (box.width <= 1 || box.height <= 1 || el.closest('.katex-mathml')) continue // sr-only and KaTeX's MathML copy are not on the slide
     const svg = el instanceof SVGElement
     const fg = rgb(svg ? cs.fill : cs.color)
     // Painted layers under the text center (SVG shape fills, HTML backgrounds), top-down until an opaque one,
@@ -98,7 +99,8 @@ async function audit() {
       const card = el.closest('g:has(> rect)')?.querySelector(':scope > rect')
       if (card && out(g, card.getBoundingClientRect())) issues.push(`overflows its box: "${text}"`)
     }
-    for (let a = el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
+    // KaTeX sizes its own glyph boxes (tall symbols exceed their clipping boxes by design): skip the box check, keep font and contrast.
+    for (let a = el.closest('.katex') ? null : el; a && a !== root && !(a instanceof SVGElement); a = a.parentElement) {
       const s = getComputedStyle(a)
       const bgPaint = rgb(s.backgroundColor)
       const hasBorder = parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0

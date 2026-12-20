@@ -53,7 +53,7 @@ Storyboard Gate: present the design plan from `references/design-direction.md` a
 ## Execution Steps
 
 1. Collect missing brief in one question: topic, audience, duration, language, live interaction (chat/quiz) yes/no, speaker name/role, GitHub repo name (for `seoMeta` URLs), path to the CDK app or IaC behind the talk, if any.
-2. Scaffold: `pnpm create slidev <dir>` (Node >= 22.12); if unavailable, create `package.json` with `@slidev/cli`, `@slidev/theme-default`, `vue`, `"packageManager": "pnpm@<version>"`, and `playwright-chromium` as devDependency. Copy `assets/styles/{clean,terminal,keynote}.css` to `<dir>/styles/presets/`, `assets/components/*` to `<dir>/components/`, `assets/layouts/*.vue` to `<dir>/layouts/`, `assets/scripts/*.mjs` to `<dir>/scripts/` (package.json scripts: `icons`, `check-diagrams`, `shoot`, `previews`, `test: node --test scripts/*.test.mjs`), `assets/deploy.yml` to `.github/workflows/deploy.yml`, `assets/pnpm-workspace.yaml` and `assets/gitignore` (as `.gitignore`).
+2. Scaffold: `pnpm create slidev <dir>` (Node >= 22.12); if unavailable, create `package.json` with `@slidev/cli`, `@slidev/theme-default`, `vue`, `"packageManager": "pnpm@<version>"`, and `playwright-chromium` as devDependency. Copy `assets/styles/{clean,terminal,keynote}.css` to `<dir>/styles/presets/`, `assets/components/*` to `<dir>/components/`, `assets/layouts/*.vue` to `<dir>/layouts/`, `assets/setup/*.ts` to `<dir>/setup/`, `assets/scripts/*.mjs` to `<dir>/scripts/` (package.json scripts: `icons`, `check-diagrams`, `shoot`, `previews`, `test: node --test scripts/*.test.mjs`), `assets/deploy.yml` to `.github/workflows/deploy.yml`, `assets/pnpm-workspace.yaml` and `assets/gitignore` (as `.gitignore`).
 3. Run the Design Options Gate; STOP until answered. Copy the chosen preset to `<dir>/styles/index.css`.
 4. Read the raw sources (IaC, `cdk.out`, rule patterns, the speaker's script), then run the Storyboard Gate; STOP until approved.
 5. Write `slides.md` from `assets/slides.template.md` and one `diagrams/<name>.diagram.json` per approved `AwsDiagram`; list icon stems in `icons.json` or the specs, then `pnpm icons`. Add `global-top.vue` and custom layouts per `references/slidev-notes.md` when the style needs a frame or footer.
@@ -71,7 +71,8 @@ Return: chosen style, approved design plan, approved storyboard, deck path, slid
 - `references/migration.md` — porting an existing `.pptx`/PDF deck.
 - `references/design-direction.md` — design plan, slide tells to avoid, copy rules, self-critique.
 - `references/design-options.md` — style previews, diagram engines, Archify embedding.
+- `references/slidev-features.md` — examples: Mermaid, icons, LaTeX, drag, click markers, zoom, timer, recording, Open Graph.
 - `references/narrative.md` — content arc, analogy thread, kicker vocabulary, component per slide type.
 - `references/visuals.md` — style sampling, storyboard, visual vocabulary and grammar, diagrams as code, icons, validation.
 - `assets/components/AwsDiagram.vue` + `aws-diagram-layout.mjs`, `assets/scripts/` — diagram renderer and its tested layout, icon copier, IaC checker, screenshot audit.
-- `assets/slides.template.md` — starter deck with every slide type.
+- `assets/slides.template.md` — starter deck with every slide type; `assets/slides.features.md` — verified feature showcase.

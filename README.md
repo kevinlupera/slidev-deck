@@ -93,6 +93,7 @@ skills/slidev-deck/
 │   ├── styles/              # clean, terminal, keynote, custom template
 │   ├── components/          # Quiz, SpeakerCard, AwsDiagram (+ layout module), ServiceGrid, StepJourney, CodeAnatomy, StatContrast, Embed
 │   ├── layouts/             # kicker (section label + analogy badge), agenda
+│   ├── setup/               # code-runners.ts (run Python live with Pyodide), monaco.ts, shiki.ts (readable code)
 │   ├── scripts/             # icons (official AWS/Azure/GCP), previews (style options), check-diagrams (vs cdk.out), shoot (screenshots + audit), layout tests
 │   ├── slides.template.md
 │   ├── deploy.yml           # GitHub Pages workflow

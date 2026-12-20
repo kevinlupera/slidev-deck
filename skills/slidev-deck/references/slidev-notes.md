@@ -45,6 +45,8 @@ Commands: `pnpm dev` (http://localhost:3030), `pnpm build` (SPA in `dist/`), `pn
 
 ## Features worth using
 
+`setup/monaco.ts` sets the editor to 16px (the default 11.5px fails the 14px audit) and `setup/shiki.ts` uses the high-contrast themes; both ship in `assets/setup/`.
+
 Source: Context7 `/slidevjs/slidev` (checked 2026-12-20). The sli.dev feature index renders client-side, so query Context7 for anything else.
 
 | Need | Syntax | Caveat for this skill |
@@ -53,7 +55,8 @@ Source: Context7 `/slidevjs/slidev` (checked 2026-12-20). The sli.dev feature in
 | Highlight lines per click | ` ```ts {1\|2-3\|all} ` | Dimmed lines can fail the contrast audit; run `pnpm shoot` and use the high-contrast Shiki themes (`setup/shiki.ts`) |
 | Reveal on click | `<div v-click>`, `<v-clicks>` | `pnpm shoot` captures the initial state, so hidden content is not audited |
 | Motion per click | `v-motion :initial :enter :click-1` | Mount and click motion only; honor `prefers-reduced-motion` |
-| Runnable or editable code | ` ```ts {monaco-run} `, ` {monaco} ` | Interactive in the browser only; PDF export shows the static code |
+| Runnable or editable JS/TS | ` ```ts {monaco-run} `, ` {monaco} ` | Interactive in the browser only; PDF export shows the static code |
+| Run Python live | ` ```python {monaco-run} {autorun:false} `; runner in `setup/code-runners.ts` (Pyodide) | Needs network at the first run (about 10 MB from jsDelivr, pinned to `v314.0.8`); `autorun:false` so the slide never waits on the download. Each run has fresh globals; packages import on demand. `pnpm export` shows the code, not the output. Rehearse once online so the browser caches it |
 | TypeScript types in code | ` ```ts twoslash ` | Only for TypeScript talks |
 | Generic diagram in markdown | ` ```mermaid ` | No cloud icons; see `references/visuals.md` for engine choice |
 | UML diagram | ` ```plantuml ` | Sends the source to https://www.plantuml.com/plantuml unless `plantUmlServer` is set: never for private architectures |
