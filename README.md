@@ -35,7 +35,7 @@ Ask your agent for a talk or deck:
 
 The skill then:
 
-1. **Asks the style** (blocks until you answer):
+1. **Shows style previews** (the same real slides rendered in each style) and asks which one (blocks until you answer):
 
    | Style | Look |
    |---|---|
@@ -91,13 +91,14 @@ skills/slidev-deck/
 ├── SKILL.md                 # runtime instructions for the agent
 ├── assets/
 │   ├── styles/              # clean, terminal, keynote, custom template
-│   ├── components/          # Quiz.vue, SpeakerCard.vue, AwsDiagram.vue + aws-diagram-layout.mjs (diagrams as code)
-│   ├── scripts/             # aws-icons, check-diagrams (vs cdk.out), shoot (screenshots + audit), layout tests
+│   ├── components/          # Quiz, SpeakerCard, AwsDiagram (+ layout module), ServiceGrid, StepJourney, CodeAnatomy, StatContrast, Embed
+│   ├── layouts/             # kicker (section label + analogy badge), agenda
+│   ├── scripts/             # icons (official AWS/Azure/GCP), previews (style options), check-diagrams (vs cdk.out), shoot (screenshots + audit), layout tests
 │   ├── slides.template.md
 │   ├── deploy.yml           # GitHub Pages workflow
 │   ├── pnpm-workspace.yaml  # skips the Chromium download in CI
 │   └── gitignore            # copied as .gitignore
-└── references/              # talk patterns, Slidev cheat sheet, pptx migration, visuals, design direction
+└── references/              # talk patterns, Slidev cheat sheet, pptx migration, visuals, design direction, narrative, design options
 ```
 
 All styles share the same CSS tokens (`--bg --fg --muted --accent --panel --line ...`) scoped under `.slidev-layout`, so the components work with any style.

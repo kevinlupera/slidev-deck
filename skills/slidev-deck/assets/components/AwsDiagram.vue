@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Diagram as code: <AwsDiagram name="pipeline" /> renders diagrams/pipeline.diagram.json.
 // Layout lives in ./aws-diagram-layout.mjs (pure, tested); this file only draws it.
-// Icons: official AWS Architecture Icons copied unmodified to public/icons/aws/<stem>.svg (scripts/aws-icons.mjs).
+// Icons: official cloud icons copied unmodified to public/icons/<provider>/<stem>.svg (scripts/icons.mjs); provider = node.provider ?? spec.provider ?? 'aws'.
 // Spec and visual grammar: see the slidev-deck skill, references/visuals.md.
 import { computed, useId } from 'vue'
 import { layout } from './aws-diagram-layout.mjs'
@@ -9,7 +9,7 @@ import { layout } from './aws-diagram-layout.mjs'
 const props = withDefaults(defineProps<{ name: string; width?: number }>(), { width: 854 })
 const specs = import.meta.glob('../diagrams/*.diagram.json', { eager: true, import: 'default' }) as Record<string, any>
 const uid = useId()
-const icon = (stem: string) => `${import.meta.env.BASE_URL}icons/aws/${stem}.svg`
+const icon = (stem: string, provider?: string) => `${import.meta.env.BASE_URL}icons/${provider ?? spec.value.provider ?? 'aws'}/${stem}.svg`
 
 const spec = computed(() => {
   const s = specs[`../diagrams/${props.name}.diagram.json`]
@@ -43,7 +43,7 @@ const view = computed(() => layout(spec.value, props.width))
 
     <g v-for="n in view.nodes" :key="n.id" class="node" :class="{ accent: n.accent }" :style="{ animationDelay: `${n.rank * 140}ms` }">
       <rect :x="n.x" :y="n.y" :width="view.w" :height="view.h" rx="6" />
-      <image v-if="n.iconBox" :href="icon(n.icon)" :x="n.iconBox.x" :y="n.iconBox.y" width="40" height="40" />
+      <image v-if="n.iconBox" :href="icon(n.icon, n.provider)" :x="n.iconBox.x" :y="n.iconBox.y" width="40" height="40" />
       <text :text-anchor="n.anchor">
         <tspan v-for="(l, j) in n.text" :key="j" :class="l.cls" :x="n.textX" :y="l.y">{{ l.t }}</tspan>
       </text>

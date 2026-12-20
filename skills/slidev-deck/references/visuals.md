@@ -1,6 +1,6 @@
 # Visual design: storyboard, grammar, diagrams as code, validation
 
-Applies to every content slide. Learned from rebuilding the architecture slides of a delivered AWS talk.
+Applies to every content slide. Content arc: `references/narrative.md`. Learned from rebuilding the architecture slides of a delivered AWS talk.
 
 ## Style references: sample the raw material
 
@@ -43,6 +43,10 @@ Based on the FT Visual Vocabulary. Pick by what the claim compares:
 | Ranking or comparison | Sorted bar chart | Component with SVG |
 | Part of a whole | Stacked bar (avoid pies over 3 parts) | Component with SVG |
 | Before vs after, us vs them | Two-column comparison | `two-cols` layout |
+| The pain, quantified | Two hero numbers | `StatContrast` |
+| A cast of services, each with a role | Cards with icon and role | `ServiceGrid` |
+| Stages with the service of each | Numbered journey | `StepJourney` |
+| What a snippet does, in 3 steps | Annotated code | `CodeAnatomy` |
 
 ## Visual grammar (same in every diagram)
 
@@ -89,9 +93,18 @@ Spec in `diagrams/<name>.diagram.json`, rendered by `<AwsDiagram name="<name>" /
 
 ## Icons
 
-- Use only the official AWS Architecture Icons package (https://aws.amazon.com/architecture/icons/, quarterly release). The user downloads and unzips it; `pnpm aws-icons <dir>` copies the icons the specs reference into `public/icons/aws/`, byte for byte.
-- Never recolor, crop, or redraw icons: the package ships no license file and the page only grants use "to create architecture diagrams" and in "presentations". Re-check the page before each event.
-- Icon stems: service `AWS-Lambda` → `Arch_AWS-Lambda_48.svg`; group `AWS-Account_32` → `AWS-Account_32.svg`. `_Dark` group variants are white tiles for dark backgrounds.
+- Only official packages, fetched by `pnpm icons` (page links resolved at run time, downloaded to a temp dir, only referenced SVGs copied byte for byte to `public/icons/<provider>/<stem>.svg`):
+
+| Provider | Page | Stem | Notes |
+|---|---|---|---|
+| `aws` | https://aws.amazon.com/architecture/icons/ | `AWS-Lambda` → `Arch_AWS-Lambda_48.svg`; group `AWS-Account_32` | Quarterly release |
+| `azure` | https://learn.microsoft.com/azure/architecture/icons/ | `Function-Apps` → `10029-icon-service-Function-Apps.svg` | Terms: architecture diagrams, training, documentation |
+| `gcp` | https://cloud.google.com/icons | `Cloud-Run` (product folder) | Core products only (about 19); other products need a manual package |
+
+- Spec: `"provider": "azure"` at the top level or per node (default `aws`); icons for components (`ServiceGrid`, `StepJourney`) go in `icons.json`: `{ "aws": ["AWS-Lambda"], "gcp": ["Cloud-Run"] }`.
+- Stems are the package names, not abbreviations: `Amazon-Simple-Notification-Service`, not `Amazon-SNS`. `pnpm icons` fails naming every stem it cannot find, and `pnpm shoot` fails on any broken image.
+- Offline or blocked: unzip the package yourself and run `pnpm icons <provider> --from <dir>`.
+- Never recolor, crop, or redraw icons. The AWS page grants use "to create architecture diagrams"; Azure "in architectural diagrams, training materials, or documentation"; the Google page states no terms in the text, so read its site terms and credit Google Cloud in the README. Re-check each page before each event.
 - Hand-drawn third-party sets (e.g. Excalidraw libraries) only when the user names them; credit the source in the README.
 
 ## Source of truth

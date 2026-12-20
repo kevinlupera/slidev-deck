@@ -1,7 +1,7 @@
 // Screenshots slides from dist/ and audits them, so the result is judged by evidence, not by eye.
 // Usage: pnpm build && pnpm shoot [slide numbers...]   (default: every slide; needs routerMode: hash)
 // Writes shots/NN.png, shots/sheet.png (contact sheet) plus color-vision variants (protanopia, deuteranopia, tritanopia, achromatopsia)
-// and fails when text is under 14px, below WCAG contrast (4.5:1, or 3:1 for large text), off the slide,
+// and fails on broken images, when text is under 14px, below WCAG contrast (4.5:1, or 3:1 for large text), off the slide,
 // clipped by an overflow-hidden container, or on top of other text.
 // ponytail: contrast reads the first painted layer under each text's center; gradients and images count as unknown.
 import { createServer } from 'node:http'
@@ -38,7 +38,7 @@ const args = process.argv.slice(2)
 for (const a of args) if (!/^\d+$/.test(a) || +a < 1 || +a > total) fail(`"${a}" is not a slide number between 1 and ${total}`)
 const targets = args.length ? args.map(Number) : Array.from({ length: total }, (_, i) => i + 1)
 
-function audit() {
+async function audit() {
   const rgb = c => (c.match(/[\d.]+/g) ?? []).map(Number)
   const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
     .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
@@ -119,6 +119,12 @@ function audit() {
     if (w > 0 && h > 0 && w * h > 0.25 * Math.min(a.g.width * a.g.height, b.g.width * b.g.height))
       issues.push(`text overlaps text: "${a.text}" × "${b.text}"`)
   }
+  // Broken images: <img src> and SVG <image href> must resolve to an image (the SPA fallback answers 200 with HTML).
+  const srcs = new Set([...root.querySelectorAll('img[src], image')].filter(e => e.getClientRects().length).map(e => e.getAttribute('src') ?? e.getAttribute('href') ?? e.getAttribute('xlink:href')).filter(Boolean))
+  await Promise.all([...srcs].map(async u => {
+    const r = await fetch(u).catch(() => null)
+    if (!r || !r.ok || !(r.headers.get('content-type') ?? '').startsWith('image/')) issues.push(`broken image: ${u}`)
+  }))
   return issues
 }
 
