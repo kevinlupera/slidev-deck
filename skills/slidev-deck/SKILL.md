@@ -42,7 +42,7 @@ Style Gate: one AskUserQuestion, header "Style", options:
 
 Custom → ask for raw references (screenshots or URLs, not adjectives). Sample every `--token` and font from them per `references/visuals.md`, set `fonts:` in headmatter, show the palette, then continue.
 
-Storyboard Gate: present the design plan from `references/design-direction.md` and the storyboard table from `references/visuals.md` (claim, visual type, why, content source) for every slide; STOP until approved.
+Storyboard Gate: present the design plan from `references/design-direction.md` and the storyboard table from `references/visuals.md` (claim, visual type, why, content source) for every slide; when the `excalidraw` MCP is available, add wireframe sketches per `references/visuals.md`; STOP until approved.
 
 | Source | Action |
 |--------|--------|

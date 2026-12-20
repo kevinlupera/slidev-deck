@@ -38,7 +38,7 @@ The skill then:
    | Keynote | Bold type, gradient covers |
    | Custom | Built from your references: URL, screenshot, brand colors, fonts |
 
-2. Writes a short design plan (palette, type, one signature move) and a storyboard for your approval.
+2. Writes a short design plan (palette, type, one signature move) and a storyboard for your approval (with Excalidraw wireframes when the Excalidraw MCP is installed).
 3. Asks for any missing brief: topic, audience, duration, language, chat/quiz yes or no, speaker info.
 4. Scaffolds a Slidev project with the chosen CSS, `Quiz` and `SpeakerCard` components, and a GitHub Pages workflow.
 5. Writes `slides.md` and a `README.md` with the minute-by-minute script.
