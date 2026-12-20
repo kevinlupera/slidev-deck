@@ -76,8 +76,83 @@ minute: 12
 # {{Core block title}}
 
 ---
+layout: agenda
+block: Opening
+minute: 4–5
+---
+
+# {{Agenda}}
+
+1. {{Block 1}}
+2. {{Block 2}}
+3. {{Block 3}}
+
+---
+layout: kicker
+kicker: "{{Services · 1/2}}"
+block: "{{Core block}}"
+minute: 6–8
+---
+
+# {{Title as a claim}}
+
+<ServiceGrid :services="[
+  { icon: '{{AWS-Lambda}}', name: '{{Lambda}}', role: '{{Analogy role · verb}}', accent: true },
+  { icon: '{{Amazon-SNS}}', name: '{{SNS}}', role: '{{Analogy role · verb}}' },
+]" />
+
+<!--
+Source and "as of" date. Bridge sentence.
+-->
+
+---
+layout: kicker
+kicker: "{{The problem}}"
+block: "{{Core block}}"
+minute: 8–10
+---
+
+# {{The pain, as a claim}}
+
+<StatContrast :left="{ label: '{{A}}', value: '{{figure}}', sub: '{{who}}' }" :right="{ label: '{{B}}', value: '{{figure}}', sub: '{{who}}' }" />
+
+<!--
+Source and "as of" date for each figure, or remove the figures.
+-->
+
+---
+layout: kicker
+kicker: "{{The flow}}"
+analogy: "{{Analogy role}}"
+block: "{{Core block}}"
+minute: 10–12
+---
+
+# {{Flow as a claim}}
+
+<StepJourney :steps="[
+  { verb: '{{Verb}}', service: '{{Service}}', role: '{{Analogy role}}', icon: '{{icon stem}}' },
+  { verb: '{{Verb}}', service: '{{Service}}', role: '{{Analogy role}}', icon: '{{icon stem}}' },
+]" outcome="{{What the audience should remember}}" />
+
+---
+layout: kicker
+kicker: "{{Step 1 in code}}"
 block: "{{Core block}}"
 minute: 12–14
+---
+
+# {{What the snippet does}}
+
+<CodeAnatomy file="{{handler.py}}" lang="{{Python}}" :lines="[
+  { t: '{{def handler(event, context):}}' },
+  { t: '{{    first = ...}}', step: 1 },
+  { t: '{{    second = ...}}', step: 2 },
+]" :steps="['{{Step 1}}', '{{Step 2}}']" />
+
+---
+block: "{{Core block}}"
+minute: 14–16
 ---
 
 # {{Concept}}
