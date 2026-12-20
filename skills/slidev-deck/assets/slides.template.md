@@ -5,6 +5,8 @@ title: "{{Talk title}}"
 info: "{{One-line description}}"
 author: "{{Speaker name}}"
 colorSchema: auto # Terminal preset: dark
+duration: "{{20min}}" # from the brief; shown in presenter mode
+timer: countdown
 fonts:
   sans: "{{Body font or Inter}}"
   mono: JetBrains Mono

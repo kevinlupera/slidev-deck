@@ -71,7 +71,8 @@ Return: chosen style, approved design plan, approved storyboard, deck path, slid
 - `references/migration.md` — porting an existing `.pptx`/PDF deck.
 - `references/design-direction.md` — design plan, slide tells to avoid, copy rules, self-critique.
 - `references/design-options.md` — style previews, diagram engines, Archify embedding.
+- `references/slidev-features.md` — examples: Mermaid, icons, LaTeX, drag, click markers, zoom, timer, recording, Open Graph.
 - `references/narrative.md` — content arc, analogy thread, kicker vocabulary, component per slide type.
 - `references/visuals.md` — style sampling, storyboard, visual vocabulary and grammar, diagrams as code, icons, validation.
 - `assets/components/AwsDiagram.vue` + `aws-diagram-layout.mjs`, `assets/scripts/` — diagram renderer and its tested layout, icon copier, IaC checker, screenshot audit.
-- `assets/slides.template.md` — starter deck with every slide type.
+- `assets/slides.template.md` — starter deck with every slide type; `assets/slides.features.md` — verified feature showcase.
