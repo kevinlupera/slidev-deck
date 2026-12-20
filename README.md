@@ -12,6 +12,12 @@ npx skills add kevinlupera/slidev-deck
 
 Works with Claude Code, Cursor, Codex, and the other agents supported by the [skills CLI](https://github.com/vercel-labs/skills).
 
+Claude Code plugin (also registers the Excalidraw MCP used for storyboard wireframes):
+
+```bash
+/plugin install slidev-deck --marketplace kevinlupera/slidev-deck
+```
+
 Manual install for Claude Code:
 
 ```bash
@@ -79,6 +85,8 @@ The first click shows the correct option and the one-line explanation.
 ## What's inside
 
 ```
+.claude-plugin/              # plugin.json + marketplace.json
+.mcp.json                    # Excalidraw MCP (optional wireframes)
 skills/slidev-deck/
 ├── SKILL.md                 # runtime instructions for the agent
 ├── assets/
