@@ -58,6 +58,7 @@ async function audit() {
     const box = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
     if (!box.width || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue
+    if (box.width <= 1 || box.height <= 1) continue // sr-only text (screen readers only) is not on the slide
     const svg = el instanceof SVGElement
     const fg = rgb(svg ? cs.fill : cs.color)
     // Painted layers under the text center (SVG shape fills, HTML backgrounds), top-down until an opaque one,

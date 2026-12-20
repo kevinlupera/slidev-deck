@@ -184,6 +184,24 @@ Expected: {{answer}}. Bridge: {{sentence}}.
 -->
 
 ---
+layout: kicker
+kicker: "{{Live}}"
+block: "{{Core block}}"
+minute: 16–18
+---
+
+# {{What the audience will see run}}
+
+```python {monaco-run} {autorun:false}
+{{print("short snippet from the user's code or the docs")}}
+```
+
+<!--
+Run it once before the talk (online) so the runtime is cached. Click the play button here.
+Delete this slide when the talk has no Python.
+-->
+
+---
 block: Recap
 minute: 50–55
 ---
