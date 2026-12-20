@@ -12,6 +12,12 @@ npx skills add kevinlupera/slidev-deck
 
 Works with Claude Code, Cursor, Codex, and the other agents supported by the [skills CLI](https://github.com/vercel-labs/skills).
 
+Claude Code plugin (also registers the Excalidraw MCP used for storyboard wireframes):
+
+```bash
+/plugin install slidev-deck --marketplace kevinlupera/slidev-deck
+```
+
 Manual install for Claude Code:
 
 ```bash
@@ -38,10 +44,11 @@ The skill then:
    | Keynote | Bold type, gradient covers |
    | Custom | Built from your references: URL, screenshot, brand colors, fonts |
 
-2. Asks for any missing brief: topic, audience, duration, language, chat/quiz yes or no, speaker info.
-3. Scaffolds a Slidev project with the chosen CSS, `Quiz` and `SpeakerCard` components, and a GitHub Pages workflow.
-4. Writes `slides.md` and a `README.md` with the minute-by-minute script.
-5. Runs `pnpm build` until it passes.
+2. Writes a short design plan (palette, type, one signature move) and a storyboard for your approval (with Excalidraw wireframes when the Excalidraw MCP is installed).
+3. Asks for any missing brief: topic, audience, duration, language, chat/quiz yes or no, speaker info.
+4. Scaffolds a Slidev project with the chosen CSS, `Quiz` and `SpeakerCard` components, and a GitHub Pages workflow.
+5. Writes `slides.md` and a `README.md` with the minute-by-minute script.
+6. Runs `pnpm build` until it passes.
 
 Run the result:
 
@@ -78,6 +85,8 @@ The first click shows the correct option and the one-line explanation.
 ## What's inside
 
 ```
+.claude-plugin/              # plugin.json + marketplace.json
+.mcp.json                    # Excalidraw MCP (optional wireframes)
 skills/slidev-deck/
 ├── SKILL.md                 # runtime instructions for the agent
 ├── assets/
@@ -88,7 +97,7 @@ skills/slidev-deck/
 │   ├── deploy.yml           # GitHub Pages workflow
 │   ├── pnpm-workspace.yaml  # skips the Chromium download in CI
 │   └── gitignore            # copied as .gitignore
-└── references/              # talk patterns, Slidev cheat sheet, pptx migration, visuals
+└── references/              # talk patterns, Slidev cheat sheet, pptx migration, visuals, design direction
 ```
 
 All styles share the same CSS tokens (`--bg --fg --muted --accent --panel --line ...`) scoped under `.slidev-layout`, so the components work with any style.

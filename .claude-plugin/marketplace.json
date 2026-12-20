@@ -1,0 +1,11 @@
+{
+  "name": "slidev-deck",
+  "owner": { "name": "kevinlupera" },
+  "plugins": [
+    {
+      "name": "slidev-deck",
+      "source": "./",
+      "description": "Interactive Slidev talk decks with design plan, Excalidraw wireframes and AWS diagrams as code."
+    }
+  ]
+}

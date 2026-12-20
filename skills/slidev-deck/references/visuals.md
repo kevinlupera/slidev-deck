@@ -20,6 +20,15 @@ One row per slide; the user approves it before any component is written:
 - Title = the claim the audience must retain in 5 seconds (assertion-evidence); the visual is the evidence.
 - Never choose the visual type without this approval; offer one alternative per row when the choice is close.
 
+## Design sketches (Excalidraw MCP, optional)
+
+When the `excalidraw` MCP tools are available, sketch wireframes before building, so the user approves the look and not only a table:
+
+1. Call `read_me` once, then `create_view` with one sketch per key slide (cover, one content slide per visual type, closing). Use the approved palette names and the 960x540 proportion.
+2. Sketches are throwaway wireframes: boxes, titles as full assertions, and where the visual goes. No final icons or colors beyond the design plan.
+3. If the user cannot see the view in this runtime, describe each sketch in the reply (layout, hierarchy, where the signature move sits) and ask for approval on that.
+4. Never ship the sketches in the deck; the built slide uses the deck tokens and `AwsDiagram`. If the tools are absent, use the storyboard table alone.
+
 ## Visual vocabulary (claim → type)
 
 Based on the FT Visual Vocabulary. Pick by what the claim compares:
@@ -97,7 +106,7 @@ Spec in `diagrams/<name>.diagram.json`, rendered by `<AwsDiagram name="<name>" /
 | `AwsDiagram` + JSON spec (default) | AWS architecture or flow inside the deck | Animatable, uses deck tokens, diffable, checked against `cdk.out`; LR layout only, ~7 nodes |
 | `awsdac` (awslabs/diagram-as-code) | A static PNG for docs or a quick draft from YAML or a CloudFormation template | Go/brew install, PNG output, not themed or animated |
 | Mermaid (built into Slidev) | Generic flowcharts or sequences with no AWS icons | Zero setup; weak layout control, generic look |
-| Excalidraw (library + render script, or MCP) | The style is explicitly hand-drawn | Third-party icons, needs Chromium render, JSON hard to review |
+| Excalidraw (library + render script) | The style is explicitly hand-drawn | Third-party icons, needs Chromium render, JSON hard to review |
 
 Add rough.js (sketch strokes) or ELK.js (auto-layout) only when the style or a diagram over ~7 nodes requires it.
 
