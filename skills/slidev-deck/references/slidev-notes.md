@@ -42,3 +42,18 @@ Commands: `pnpm dev` (http://localhost:3030), `pnpm build` (SPA in `dist/`), `pn
 | `pnpm install` fails in CI on blocked build scripts | `pnpm-workspace.yaml` → `allowBuilds: { playwright-chromium: false }` |
 | `pnpm/action-setup` version conflict | Drop `with.version`; it reads `packageManager` from `package.json` |
 | OG preview missing | `ogImage`/`twitterImage` must be absolute URLs (`https://<user>.github.io/<repo>/og.png`) |
+
+## Features worth using
+
+Source: Context7 `/slidevjs/slidev` (checked 2026-12-20). The sli.dev feature index renders client-side, so query Context7 for anything else.
+
+| Need | Syntax | Caveat for this skill |
+|---|---|---|
+| Code that evolves step by step | ` ````md magic-move {lines: true} ` wrapping one fenced block per step (four backticks outside) | One click per step; set `clicks: N` in the slide frontmatter when a component reacts to it. Prefer it over several near-identical code slides |
+| Highlight lines per click | ` ```ts {1\|2-3\|all} ` | Dimmed lines can fail the contrast audit; run `pnpm shoot` and use the high-contrast Shiki themes (`setup/shiki.ts`) |
+| Reveal on click | `<div v-click>`, `<v-clicks>` | `pnpm shoot` captures the initial state, so hidden content is not audited |
+| Motion per click | `v-motion :initial :enter :click-1` | Mount and click motion only; honor `prefers-reduced-motion` |
+| Runnable or editable code | ` ```ts {monaco-run} `, ` {monaco} ` | Interactive in the browser only; PDF export shows the static code |
+| TypeScript types in code | ` ```ts twoslash ` | Only for TypeScript talks |
+| Generic diagram in markdown | ` ```mermaid ` | No cloud icons; see `references/visuals.md` for engine choice |
+| UML diagram | ` ```plantuml ` | Sends the source to https://www.plantuml.com/plantuml unless `plantUmlServer` is set: never for private architectures |
