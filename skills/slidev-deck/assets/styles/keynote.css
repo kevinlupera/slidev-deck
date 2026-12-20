@@ -5,9 +5,11 @@
   --line: #e4e4ea;
   --fg: #0b0b12;
   --muted: #4a4a5a;
-  --accent: #ff3d6e;
+  --accent: #d4144f; /* 4.77:1 on --panel, 5.23:1 on --bg and under white text */
   --accent-2: #7b2ff7;
-  --accent-dim: rgba(255, 61, 110, 0.1);
+  --cover-from: #7b2ff7; /* white text stays above 4.5:1 along the whole gradient, in light and dark */
+  --cover-to: #d4144f;
+  --accent-dim: rgba(212, 20, 79, 0.1);
   --ok: #0f9d58;
   --danger: #d93025;
   --on-accent: #ffffff;
@@ -16,6 +18,8 @@
   --font-mono: ui-monospace, Menlo, monospace;
 }
 html.dark {
+  --accent: #ff3d6e;
+  --on-accent: #0b0b12;
   --bg: #0b0b12;
   --panel: #16161f;
   --line: #2a2a38;
@@ -55,12 +59,12 @@ html.dark {
 .slidev-layout.cover,
 .slidev-layout.section,
 .slidev-layout.end {
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  color: var(--on-accent);
+  background: var(--cover-from) linear-gradient(135deg, var(--cover-from), var(--cover-to));
+  color: #ffffff;
 }
 .slidev-layout.cover h1,
 .slidev-layout.section h1,
-.slidev-layout.end h1 { color: var(--on-accent); font-size: 4.2rem; }
+.slidev-layout.end h1 { color: #ffffff; font-size: 4.2rem; }
 .slidev-layout.cover p,
 .slidev-layout.section p,
 .slidev-layout.end p { color: rgba(255, 255, 255, 0.92); opacity: 1; }
