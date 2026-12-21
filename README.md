@@ -50,6 +50,8 @@ The skill then:
 5. Writes `slides.md` and a `README.md` with the minute-by-minute script.
 6. Runs `pnpm build` until it passes.
 
+Publish: the scaffold includes the Pages workflow; the skill offers to create the repo, enable Pages and verify the live site (it asks first).
+
 Run the result:
 
 ```bash
