@@ -22,8 +22,12 @@ Offer the engine per diagram in the storyboard; when two fit, show both on the s
 
 ## Archify
 
+Verified end to end on a real deck (architecture diagram, `finalize` passed validate, deliver, check and browser-check).
+
 - Install and check (only with the user's confirmation, global or project, one agent): `npx -y skills@latest add https://archify.si --skill archify --agent <agent> --copy --yes`, then `node <installed-path>/bin/archify.mjs doctor`. If it is already installed, skip this.
-- Ask the `archify` skill for the diagram from the same facts as the storyboard row (never different facts), and save the standalone HTML as `public/diagrams/<name>.html`.
-- Embed with `<Embed src="diagrams/<name>.html" title="<what it shows>" />` (relative path, never `/diagrams/...`). The embed is an iframe: `pnpm shoot` audits the slide frame, not the text inside it, so inspect the shot by eye.
-- Use `.excalidraw` or `.pptx` export when the user wants to edit the diagram outside the deck.
-- Treat Archify output like any third-party asset: credit it in the README and keep its license.
+- Work from the deck folder. Write `.archify/architecture-<slug>-<timestamp>/candidate.json` (schema `schemas/architecture.schema.json` of the installed skill, `meta.locale` in the talk language, `meta.output: "public/diagrams/<name>.html"`, at most 8 nodes, positions that keep every relationship straight), then run `node <installed-path>/bin/archify.mjs finalize architecture <candidate.json> public/diagrams/<name>.html --quality showcase --json`. Use the same facts as the storyboard row. A non-zero exit is a failure: repair per the Archify skill.
+- `finalize` also writes `<name>.finalize.json`, `<name>.finalize-summary.json` and `<name>.browser-check.json` beside the HTML: move them out of `public/` (for example to `.archify/receipts/`). `.archify/` is gitignored.
+- Embed with `<Embed src="diagrams/<name>.html" title="<what it shows>" />` (relative path, never `/diagrams/...`). `Embed` renders the page at 1.8x inside a 360px box scaled to 0.55 so header, diagram and legend fit under a one-line title; tune `:height` and `:scale` if the diagram is taller.
+- Limits: the iframe content is not audited by `pnpm shoot` (inspect the shot by eye), and Archify labels come out at about 6px on the slide, so treat it as an explorable view (use its fullscreen button when presenting) and keep the `AwsDiagram` version when the room needs to read it from afar.
+- `finalize` reports when a newer Archify exists. Tell the user and never update on your own.
+- Use `.excalidraw` or `.pptx` export when the user wants to edit the diagram outside the deck. Credit Archify in the README and keep its license.
