@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: "Node >= 22.12 and pnpm; Chromium (playwright) for shoot and export."
 metadata:
   author: "kevinlupera"
-  version: "1.6"
+  version: "1.7"
 ---
 
 # Slidev Deck
@@ -58,11 +58,11 @@ Storyboard Gate: present the design plan from `references/design-direction.md` a
 4. Read the raw sources (IaC, `cdk.out`, rule patterns, the speaker's script), then run the Storyboard Gate; STOP until approved.
 5. Write `slides.md` from `assets/slides.template.md` and one `diagrams/<name>.diagram.json` per approved `AwsDiagram`; list icon stems in `icons.json` or the specs, then `pnpm icons`. Add `global-top.vue` and custom layouts per `references/slidev-notes.md` when the style needs a frame or footer.
 6. Write `README.md`: run commands, file structure table, minute-by-minute script table, analogy table, controls.
-7. Run `pnpm test`, `pnpm check-diagrams <cdk.out>` (when IaC exists), `pnpm build`, and `pnpm shoot`; fix every failure. Self-critique the shots against the design plan and tells list per `references/design-direction.md`, fix, rerun. Offer `pnpm export` (`slidev export --wait 3000` so mount animations finish).
+7. Run `pnpm test`, `pnpm check-diagrams <cdk.out>` (when IaC exists), `pnpm build`, and `pnpm shoot`; fix every failure. Self-critique the shots against the design plan and tells list per `references/design-direction.md`, fix, rerun. Offer `pnpm export` (`slidev export --wait 3000` so mount animations finish), then offer to publish to GitHub Pages per `references/publishing.md`; publish only after the user confirms name and visibility.
 
 ## Output Contract
 
-Return: chosen style, approved design plan, approved storyboard, deck path, slide count vs. planned minutes, `pnpm build`, `check-diagrams`, and `shoot` results (paths to `shots/`), any difference found between the slides and the code, commands to run (`pnpm dev` → http://localhost:3030, presenter at `/presenter`), facts needing re-verification before the event.
+Return: chosen style, approved design plan, approved storyboard, deck path, slide count vs. planned minutes, `pnpm build`, `check-diagrams`, and `shoot` results (paths to `shots/`), any difference found between the slides and the code, site URL when published, commands to run (`pnpm dev` → http://localhost:3030, presenter at `/presenter`), facts needing re-verification before the event.
 
 ## References
 
@@ -72,6 +72,7 @@ Return: chosen style, approved design plan, approved storyboard, deck path, slid
 - `references/design-direction.md` — design plan, slide tells to avoid, copy rules, self-critique.
 - `references/design-options.md` — style previews, diagram engines, Archify embedding.
 - `references/slidev-features.md` — examples: Mermaid, icons, LaTeX, drag, click markers, zoom, timer, recording, Open Graph.
+- `references/publishing.md` — repo, Pages, deploy and verification commands.
 - `references/narrative.md` — content arc, analogy thread, kicker vocabulary, component per slide type.
 - `references/visuals.md` — style sampling, storyboard, visual vocabulary and grammar, diagrams as code, icons, validation.
 - `assets/components/AwsDiagram.vue` + `aws-diagram-layout.mjs`, `assets/scripts/` — diagram renderer and its tested layout, icon copier, IaC checker, screenshot audit.
