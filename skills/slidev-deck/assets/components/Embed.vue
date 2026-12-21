@@ -1,20 +1,26 @@
 <script setup lang="ts">
-// Embeds a standalone HTML file kept in public/ (for example an interactive Archify diagram), scaled to fit a fixed box.
-// Usage: <Embed src="diagrams/pipeline.html" title="Pipeline" />   (relative path, never "/diagrams/...")
-// The page renders at 1/scale of its natural size (default 1.8x, shown at 0.55) inside a `height`px box, so a full page with
-// header and toolbar fits under the slide title. Lower `scale` to show more of the page, raise it to enlarge the content.
-const props = withDefaults(defineProps<{ src: string; title: string; height?: number; scale?: number }>(), { height: 360, scale: 0.55 })
+// Embeds a standalone HTML file kept in public/ (for example an interactive Archify diagram), scaled into a fixed box.
+// Usage: <Embed src="diagrams/pipeline.html" title="Pipeline" theme="dark" />   (relative path, never "/diagrams/...")
+// `?embed=1` is Archify's embed mode: it hides the page header, title, toolbar and export button and keeps only the diagram,
+// so the slide title is the only title. `theme` ("light" | "dark") matches the deck. Set `embed` to false for other pages.
+// The page renders at 1/scale of its natural size inside a `height`px box; lower `scale` to show more, raise it to enlarge.
+const props = withDefaults(
+  defineProps<{ src: string; title: string; height?: number; scale?: number; theme?: 'light' | 'dark'; embed?: boolean }>(),
+  { height: 360, scale: 0.8, embed: true },
+)
 const base = import.meta.env.BASE_URL // import.meta is not allowed inside a Vue template
+const params = [props.embed ? 'embed=1' : '', props.theme ? `theme=${props.theme}` : ''].filter(Boolean).join('&')
+const url = `${base}${props.src}${params ? (props.src.includes('?') ? '&' : '?') + params : ''}`
 </script>
 
 <template>
-  <div class="embed" :style="{ height: `${props.height}px` }">
+  <div class="embed" :style="{ height: `${height}px` }">
     <iframe
-      :src="`${base}${src}`"
+      :src="url"
       :title="title"
       sandbox="allow-scripts"
       loading="eager"
-      :style="{ width: `${100 / props.scale}%`, height: `${props.height / props.scale}px`, transform: `scale(${props.scale})` }"
+      :style="{ width: `${100 / scale}%`, height: `${height / scale}px`, transform: `scale(${scale})` }"
     />
   </div>
 </template>
