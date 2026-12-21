@@ -2,7 +2,47 @@
 
 [![skills.sh](https://skills.sh/b/kevinlupera/slidev-deck)](https://skills.sh/kevinlupera/slidev-deck)
 
-An agent skill that builds interactive talk decks with [Slidev](https://sli.dev). It **asks for the visual style first**, then scaffolds the project, writes the slides with speaker notes and audience interaction, and checks that the deck builds.
+An agent skill that builds interactive talk decks with [Slidev](https://sli.dev). It shows the **same real slides in every style** so you pick by looking, writes a storyboard you approve, then scaffolds the project, writes the slides with speaker notes, checks them with an automated audit, and can publish them to GitHub Pages.
+
+## What you get
+
+Every slide carries one claim and one purpose-built visual, not a bullet list. Live decks:
+
+| [Respuesta automática a incidentes con AWS](https://kevinlupera.github.io/aws-sbg-espol/) · 26 slides | [Diseño y control de estado para arquitecturas agénticas](https://kevinlupera.github.io/devfest-ecuador-2026-agentes/) · 30 slides |
+|---|---|
+| ![Cover](docs/img/espol-cover.png) | ![Agent diagram](docs/img/devfest-agent.png) |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/espol-services.png" alt="Service cards with an icon and a role from the talk's analogy"><br><sub><b>Services as cards</b>: official icon, role in the talk's analogy.</sub></td>
+<td width="50%"><img src="docs/img/espol-stats.png" alt="Two hero numbers contrasted"><br><sub><b>The pain, quantified</b>: two hero numbers, each with a source in the notes.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/espol-journey.png" alt="Numbered journey through five services"><br><sub><b>A journey</b>: numbered stages, the service and its analogy role.</sub></td>
+<td><img src="docs/img/espol-code.png" alt="Annotated code with three numbered steps"><br><sub><b>Code anatomy</b>: the real snippet, three steps.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/espol-pipeline.png" alt="Architecture diagram drawn as code with official icons"><br><sub><b>Diagrams as code</b>, checked against the CDK output.</sub></td>
+<td><img src="docs/img/devfest-sequence.png" alt="Hand-drawn style sequence diagram"><br><sub><b>Hand-drawn diagrams</b> for a lighter tone.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/devfest-quiz.png" alt="Quiz slide with three options"><br><sub><b>Audience interaction</b>: a quiz with a reveal on click.</sub></td>
+<td><img src="docs/img/devfest-trace.png" alt="Waterfall of an agent run"><br><sub><b>Custom visuals</b> when a claim needs its own chart.</sub></td>
+</tr>
+</table>
+
+Made with the current version of the skill (Terminal style, 10 slides, 20 minutes): [kevinlupera.github.io/powertools-deck](https://kevinlupera.github.io/powertools-deck/)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/powertools-live-logger.png" alt="Python running in the slide"><br><sub><b>Run Python live</b>: real Powertools runs in the browser and prints its JSON.</sub></td>
+<td width="50%"><img src="docs/img/powertools-archify.png" alt="Interactive Archify diagram embedded in a slide"><br><sub><b>Archify diagram</b> embedded, without its own title or toolbar.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/powertools-icons-diagram.png" alt="Flow with official AWS icons"><br><sub><b>Official icons</b> fetched from AWS, Azure or GCP.</sub></td>
+<td><img src="docs/img/powertools-cover.png" alt="Terminal style cover"><br><sub><b>Terminal style</b>, chosen from rendered previews.</sub></td>
+</tr>
+</table>
 
 ## Install
 
@@ -61,15 +101,75 @@ pnpm build    # static site in dist/
 pnpm export   # PDF; needs Chromium: node node_modules/playwright-chromium/cli.js install chromium-headless-shell
 ```
 
-## Example
+## Supported features
 
-A quiz slide generated from `assets/slides.template.md`:
+Legend: ✅ run and checked end to end · 📖 documented from the Slidev docs, not run here.
+
+| Area | Supported | |
+|---|---|---|
+| **Design options** | Style previews (`pnpm previews`): the same sampler slides rendered in Clean, Terminal and Keynote, with the audit result of each. Custom style from your screenshots or URLs. Design plan and storyboard approved before any slide | ✅ |
+| **Content patterns** | One analogy per talk, a `kicker` label per slide, `ServiceGrid`, `StepJourney`, `CodeAnatomy`, `StatContrast`, `Quiz`, `SpeakerCard`, `agenda` and `kicker` layouts, full narrative in the speaker notes | ✅ |
+| **Diagrams** | `AwsDiagram` (diagrams as code, animated, checked against `cdk.out`), [Archify](https://github.com/tt-a1i/archify) interactive diagrams through `Embed`, Mermaid, Excalidraw wireframes in the storyboard | ✅ |
+| **Official icons** | `pnpm icons` downloads the current AWS, Azure or GCP package from the official page and copies only the SVGs you reference, unmodified | ✅ |
+| **Code** | Line highlighting per click, Magic Move, TypeScript runner, **live Python** with Pyodide (`{monaco-run}`), readable themes and 16px editor | ✅ Python, 📖 Magic Move |
+| **Math and text** | LaTeX (KaTeX), Iconify icons, Mermaid with your preset's colors | ✅ |
+| **Presenter** | Countdown timer from the brief, click markers in notes, presenter view | 📖 timer and markers compile, not run interactively |
+| **Interaction** | Quiz with reveal, draggable elements, zoom, recording, drawing | 📖 drag, recording, drawing |
+| **Sharing** | Open Graph (`seoMeta`, `og.png`), PDF export, GitHub Pages workflow plus an offer to create the repo, enable Pages and verify the live site | ✅ |
+| **Quality gates** | `pnpm shoot`: font size, WCAG contrast, overflow, overlap, broken images, color-vision variants, refuses a stale build. `pnpm test` for the layout and icon logic | ✅ |
+
+Details and syntax: [`slidev-features.md`](skills/slidev-deck/references/slidev-features.md), a verified showcase deck in [`assets/slides.features.md`](skills/slidev-deck/assets/slides.features.md).
+
+## Example slides
+
+Each snippet is a slide of `slides.md`; the notes (`<!-- -->`) hold what to say, the source and the bridge to the next slide.
+
+**Services as cards** (`assets/components/ServiceGrid.vue`):
+
+```md
+---
+layout: kicker
+kicker: "Services · 1/2"
+analogy: "The senses"
+---
+
+# Detect and respond
+
+<ServiceGrid :services="[
+  { icon: 'Amazon-GuardDuty', name: 'Amazon GuardDuty', role: 'The senses · detect' },
+  { icon: 'AWS-Lambda', name: 'AWS Lambda', role: 'The muscle · act', accent: true },
+]" />
+```
+
+**The pain, quantified** (`StatContrast`):
+
+```md
+<StatContrast :left="{ label: 'The attack', value: '0.003 s', sub: 'a script' }"
+              :right="{ label: 'The response', value: '4 h 12 min', sub: 'a human' }" />
+```
+
+**Run Python in the slide** (`setup/code-runners.ts`, press play):
+
+````md
+```python {monaco-run} {autorun:false}
+import micropip
+await micropip.install("aws-lambda-powertools")
+from aws_lambda_powertools import Logger
+Logger(service="payments").info("payment received")
+```
+````
+
+**An interactive Archify diagram**, only the diagram (no page title, toolbar or Export button):
+
+```md
+<Embed src="diagrams/powertools.html" title="Lambda with Powertools and the AWS services each tool uses" theme="dark" />
+```
+
+**A quiz with a reveal on click:**
 
 ```md
 ---
 clicks: 1
-block: Cloud basics
-minute: 14–16
 ---
 
 # What happens when one server is not enough?
@@ -77,12 +177,9 @@ minute: 14–16
 <Quiz :options="['Buy a bigger server', 'Add servers on demand', 'Turn traffic away']" :answer="1" why="Elasticity: capacity follows demand." :reveal="$clicks > 0" />
 
 <!--
-Wait for 5–10 answers in the chat, then click to reveal.
-Expected: B. Bridge: "and what does that cost?"
+Wait for 5–10 answers in the chat, then click to reveal. Expected: B.
 -->
 ```
-
-The first click shows the correct option and the one-line explanation.
 
 ## What's inside
 
