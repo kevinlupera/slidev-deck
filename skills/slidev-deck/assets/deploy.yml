@@ -28,6 +28,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Official icons are not committed (see references/visuals.md): fetch them when the deck references any.
+      - run: if [ -f icons.json ] || ls diagrams/*.diagram.json >/dev/null 2>&1; then pnpm icons; fi
       # Project pages are served under /<repo>/; the base must start and end with a slash.
       - run: pnpm build --base /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5

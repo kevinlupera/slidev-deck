@@ -5,3 +5,5 @@ dist/
 .slidev/
 .atl/
 shots/
+public/icons/
+.archify/
