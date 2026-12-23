@@ -90,7 +90,7 @@ The skill then:
 5. Writes `slides.md` and a `README.md` with the minute-by-minute script.
 6. Runs `pnpm build` until it passes.
 
-Publish: the scaffold includes the Pages workflow; the skill offers to create the repo, enable Pages and verify the live site (it asks first).
+Publish: the scaffold includes the Pages workflow; the skill offers to create the repo, enable Pages and verify the live site (it asks first). See [Publish for free on GitHub Pages](#publish-for-free-on-github-pages).
 
 Run the result:
 
@@ -100,6 +100,35 @@ pnpm dev      # http://localhost:3030, presenter view at /presenter
 pnpm build    # static site in dist/
 pnpm export   # PDF; needs Chromium: node node_modules/playwright-chromium/cli.js install chromium-headless-shell
 ```
+
+## Publish for free on GitHub Pages
+
+A deck builds to a static site, so it can be hosted on [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) at no cost: Pages is free for public repositories on GitHub Free, and the GitHub Actions minutes for the build are free on public repositories too. Private repositories need a paid plan (Pro, Team or Enterprise) for Pages.
+
+The scaffold already ships `.github/workflows/deploy.yml` ([`assets/deploy.yml`](skills/slidev-deck/assets/deploy.yml)): on every push to `main` it installs, fetches the official icons, runs `pnpm build --base /<repo>/` and deploys `dist/` to Pages. You only create the repo and turn Pages on once.
+
+Example, for a deck in `powertools-deck/` published as `kevinlupera/powertools-deck`:
+
+```bash
+cd powertools-deck
+git init -b main && git add . && git commit -m "First version of the deck"
+
+# 1. public repo + first push
+gh repo create kevinlupera/powertools-deck --public --source . --remote origin --push \
+  --description "Powertools for AWS Lambda in 20 minutes"
+
+# 2. turn Pages on with GitHub Actions as the source (prints the site URL)
+gh api -X POST repos/kevinlupera/powertools-deck/pages -f build_type=workflow -q .html_url
+
+# 3. wait for the deploy; rerun it once if it started before Pages existed
+gh run watch "$(gh run list --limit 1 --json databaseId -q '.[0].databaseId')" --exit-status
+```
+
+The deck goes live at `https://kevinlupera.github.io/powertools-deck/`, and every later `git push` to `main` republishes it. Before the first push, set `seoMeta` in `slides.md` to that absolute URL (plus `og.png`) and keep `routerMode: hash`, so links and previews work under the `/<repo>/` path.
+
+Free tier limits that matter for a deck: the published site can be up to 1 GB and has a soft limit of 100 GB of bandwidth per month ([GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). Keep large videos out of `public/`.
+
+The full procedure the agent follows, with the checks it runs before saying the site is live, is in [`references/publishing.md`](skills/slidev-deck/references/publishing.md).
 
 ## Supported features
 

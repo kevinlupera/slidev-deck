@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: "Node >= 22.12 and pnpm; Chromium (playwright) for shoot and export."
 metadata:
   author: "kevinlupera"
-  version: "1.7"
+  version: "1.7.1"
 ---
 
 # Slidev Deck
