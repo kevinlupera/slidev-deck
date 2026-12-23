@@ -1,6 +1,6 @@
 {
   "name": "slidev-deck",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Builds interactive Slidev talk decks: style gate, design plan, storyboard with Excalidraw wireframes, AWS diagrams as code.",
   "author": { "name": "kevinlupera" },
   "license": "Apache-2.0",
